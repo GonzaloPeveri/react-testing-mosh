@@ -391,6 +391,18 @@
       "price": 10,
       "categoryId": 1,
       "id": 63
+    },
+    {
+      "id": 64,
+      "name": "Product 1",
+      "price": 10,
+      "categoryId": 2
+    },
+    {
+      "name": "Product 2",
+      "price": 15,
+      "categoryId": 1,
+      "id": 65
     }
   ]
 }

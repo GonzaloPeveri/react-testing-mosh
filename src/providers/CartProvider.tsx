@@ -10,6 +10,7 @@ type CartContextType = {
   getItem: (product: Product) => CartItem | null;
   addToCart: (product: Product) => void;
   removeFromCart: (product: Product) => void;
+  eliminateFromCart: (product: Product) => void;
   getItemCount: () => number;
 };
 
@@ -59,12 +60,19 @@ export function CartProvider({ children }: PropsWithChildren) {
       setCartItems(cartItems.filter((item) => item.product.id !== product.id));
   };
 
+  const eliminateFromCart = (product: Product) => {
+    const item = getItem(product);
+    if (!item) return;
+
+    setCartItems(cartItems.filter((item) => item.product.id !== product.id));
+  };
+
   const getItemCount = () =>
     cartItems.reduce((total, product) => total + product.quantity, 0);
 
   return (
     <CartContext.Provider
-      value={{ getItem, addToCart, removeFromCart, getItemCount }}
+      value={{ getItem, addToCart, removeFromCart, eliminateFromCart, getItemCount }}
     >
       {children}
     </CartContext.Provider>

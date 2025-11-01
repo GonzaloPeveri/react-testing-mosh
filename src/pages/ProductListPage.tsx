@@ -43,7 +43,7 @@ function ProductListPage() {
 
   return (
     <div>
-      <h1>Products</h1>
+      <h1>Productst</h1>
       {renderProducts()}
     </div>
   );
